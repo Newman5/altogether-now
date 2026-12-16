@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f5f6f2;
+  color: #26352e;
+}
+
+main {
+  max-width: 680px;
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  margin-bottom: 32px;
+}
+
+header h1 {
+  margin-bottom: 4px;
+}
+
+header p {
+  color: #64766b;
+  margin-top: 0;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: white;
+  border: 2px solid #dce3dc;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.activity-card:hover,
+.activity-card.selected {
+  border-color: #648b73;
+  background: #e8f0e8;
+}
+
+.activity-icon {
+  font-size: 32px;
+}
+
+.activity-duration {
+  color: #64766b;
+  font-size: 14px;
+}
+
+#selection {
+  margin-top: 24px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+input {
+  width: 80px;
+  padding: 10px;
+  font: inherit;
+}
+
+#start {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #416b50;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+
+#active-session {
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  padding: 32px 20px;
+  margin-top: 24px;
+}
+
+#countdown {
+  font-size: 72px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  margin: 32px 0;
+}
+
+#finish {
+  padding: 12px 24px;
+  border: 1px solid #648b73;
+  border-radius: 8px;
+  background: white;
+  color: #416b50;
+  font: inherit;
+  cursor: pointer;
+}
+#history {
+  margin-top: 32px;
+}
+
+#daily-total {
+  color: #64766b;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: white;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+.history-item span {
+  font-size: 14px;
+  color: #64766b;
+}
