@@ -1,0 +1,38 @@
+[
+  {
+    "id": "earth-dragon",
+    "name": "Earth Dragon Qigong",
+    "icon": "🐉",
+    "default_minutes": 15
+  },
+  {
+    "id": "mcgill-big-three",
+    "name": "McGill Big Three",
+    "icon": "💪",
+    "default_minutes": 8
+  },
+  {
+    "id": "meditation",
+    "name": "Meditation",
+    "icon": "🧘",
+    "default_minutes": 10
+  },
+  {
+    "id": "reading",
+    "name": "Reading",
+    "icon": "📖",
+    "default_minutes": 20
+  },
+  {
+    "id": "walking",
+    "name": "Walking",
+    "icon": "🚶",
+    "default_minutes": 20
+  },
+  {
+    "id": "development",
+    "name": "Development",
+    "icon": "💻",
+    "default_minutes": 30
+  }
+]
