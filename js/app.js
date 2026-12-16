@@ -75,6 +75,7 @@ document.querySelector('#start').addEventListener('click', () => {
   };
 
   container.hidden = true;
+  document.querySelector('#activity-heading').hidden = true;
   selection.hidden = true;
   activeSession.hidden = false;
 
@@ -117,6 +118,7 @@ function finishActivity(status) {
   session = null;
   activeSession.hidden = true;
   container.hidden = false;
+  document.querySelector('#activity-heading').hidden = false;
   selection.hidden = false;
 }
 
