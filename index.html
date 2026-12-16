@@ -22,6 +22,17 @@
       <input id="duration" type="number" min="1" max="480">
       <button id="start">Start activity</button>
     </section>
+    <section id="active-session" hidden>
+        <p>Activity in progress</p>
+        <h2 id="session-name"></h2>
+        <div id="countdown">00:00</div>
+        <button id="finish">Finish activity</button>
+    </section>
+    <section id="history">
+  <h2>Today's activities</h2>
+  <p id="daily-total"></p>
+  <div id="session-history"></div>
+</section>
   </main>
 
   <script type="module" src="js/app.js"></script>
