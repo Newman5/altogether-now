@@ -1,3 +1,4 @@
+import { initLobby } from './lobby.js';
 import { startTimer, formatTime } from './timer.js';
 import { initializeAudio, playTone } from './audio.js';
 import { saveSession, getTodaySessions } from './storage.js';
@@ -67,23 +68,43 @@ document.querySelector('#start').addEventListener('click', () => {
 
   initializeAudio().catch(console.warn);
 
+  beginActivity(selectedActivity, minutes * 60);
+});
+
+function beginActivity(activity, seconds, companion = null) {
+  if (session || seconds <= 0) return;
+
+  document.querySelector('#session-companion').textContent =
+  companion
+    ? `Practicing with ${companion.name}${
+        companion.simulated ? ' · Simulated' : ''
+      }`
+    : '';
+
   session = {
-    activity_id: selectedActivity.id,
-    activity_name: selectedActivity.name,
-    planned_minutes: minutes,
-    started_at: new Date().toISOString()
+    activity_id: activity.id,
+    activity_name: activity.name,
+    planned_minutes: seconds / 60,
+    started_at: new Date().toISOString(),
+    companion
   };
 
   container.hidden = true;
   document.querySelector('#activity-heading').hidden = true;
+  document.querySelector('#lobby').hidden = true;
   selection.hidden = true;
   activeSession.hidden = false;
 
   document.querySelector('#session-name').textContent =
-    selectedActivity.name;
+    activity.name;
+
+  document.querySelector('#session-companion').textContent =
+    companion
+      ? `Practicing with ${companion.name} · Simulated`
+      : 'Individual activity';
 
   cancelTimer = startTimer(
-    minutes * 60,
+    seconds,
     remaining => {
       countdown.textContent = formatTime(remaining);
     },
@@ -92,7 +113,7 @@ document.querySelector('#start').addEventListener('click', () => {
       finishActivity('completed');
     }
   );
-});
+}
 
 document.querySelector('#finish').addEventListener('click', () => {
   finishActivity('ended_early');
@@ -118,8 +139,9 @@ function finishActivity(status) {
   session = null;
   activeSession.hidden = true;
   container.hidden = false;
+  document.querySelector('#lobby').hidden = false;
   document.querySelector('#activity-heading').hidden = false;
-  selection.hidden = false;
+  selection.hidden = !selectedActivity;
 }
 
 function renderHistory() {
@@ -161,6 +183,94 @@ function renderHistory() {
     history.appendChild(item);
   });
 }
+const waitingSession =
+  document.querySelector('#waiting-session');
+
+let cancelGathering = null;
+
+function joinActivity(lobbySession) {
+  if (session || cancelGathering) return;
+
+  const now = Date.now();
+  const companion = lobbySession.participants?.[0] ?? null;
+
+  if (lobbySession.endsAt <= now) return;
+
+  initializeAudio().catch(console.warn);
+
+  if (lobbySession.startsAt <= now) {
+    // Join an activity already in progress.
+    beginActivity(
+      lobbySession.activity,
+      Math.ceil((lobbySession.endsAt - now) / 1000),
+      companion
+    );
+    return;
+  }
+
+  // Join an upcoming gathering.
+  document.querySelector('#lobby').hidden = true;
+  document.querySelector('#activity-heading').hidden = true;
+  container.hidden = true;
+  selection.hidden = true;
+  waitingSession.hidden = false;
+
+  document.querySelector('#waiting-name').textContent =
+    lobbySession.activity.name;
+
+document.querySelector('#waiting-companion').textContent =
+  companion
+    ? `${companion.name} · ${companion.region}${
+        companion.simulated ? ' · Simulated' : ''
+      }`
+    : 'Waiting for participants to arrive';
+
+  cancelGathering = startTimer(
+    Math.ceil((lobbySession.startsAt - now) / 1000),
+
+    remaining => {
+      document.querySelector('#waiting-countdown').textContent =
+        formatTime(remaining);
+    },
+
+    () => {
+      cancelGathering = null;
+      waitingSession.hidden = true;
+
+      const seconds = Math.ceil(
+        (lobbySession.endsAt - Date.now()) / 1000
+      );
+
+      if (seconds <= 0) {
+        returnToLobby();
+        return;
+      }
+
+      playTone();
+
+      beginActivity(
+        lobbySession.activity,
+        seconds,
+        companion
+      );
+    }
+  );
+}
+
+function returnToLobby() {
+  cancelGathering?.();
+  cancelGathering = null;
+
+  waitingSession.hidden = true;
+  document.querySelector('#lobby').hidden = false;
+  document.querySelector('#activity-heading').hidden = false;
+  container.hidden = false;
+  selection.hidden = !selectedActivity;
+}
+
+document.querySelector('#leave-gathering')
+  .addEventListener('click', returnToLobby);
 
 init();
 renderHistory();
+initLobby(joinActivity).catch(console.error);

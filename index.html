@@ -12,8 +12,21 @@
       <h1>Altogether Now</h1>
       <p>Do your own thing, together.</p>
     </header>
-
-    <h2 id="activity-heading">What would you like to do?</h2>
+    <section id="lobby">
+      <h2>Living lobby</h2>
+      <p>Something is happening somewhere.</p>
+      <label class="simulation-toggle">
+        <input type="checkbox" id="show-simulated" checked>
+        Show simulated participants
+      </label>
+      <h3>Standing sessions</h3>
+      <div id="scheduled-list"></div>
+      <h3>Gathering</h3>
+      <div id="gathering-list"></div>
+      <h3>In progress</h3>
+      <div id="active-list"></div>
+    </section>
+    <h2 id="activity-heading">Declare your own activity</h2>
     <div id="activities" class="activity-grid"></div>
 
     <section id="selection" hidden>
@@ -22,9 +35,18 @@
       <input id="duration" type="number" min="1" max="480">
       <button id="start">Start activity</button>
     </section>
+      <section id="waiting-session" hidden>
+        <p>Gathering together</p>
+        <h2 id="waiting-name"></h2>
+        <p id="waiting-companion"></p>
+        <p>We begin in</p>
+        <div id="waiting-countdown">00:00</div>
+        <button id="leave-gathering">Leave gathering</button>
+      </section>
     <section id="active-session" hidden>
         <p>Activity in progress</p>
         <h2 id="session-name"></h2>
+        <p id="session-companion"></p>
         <div id="countdown">00:00</div>
         <button id="finish">Finish activity</button>
     </section>

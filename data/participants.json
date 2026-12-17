@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mei",
+    "name": "Mei",
+    "region": "Taiwan",
+    "timezone": "Asia/Taipei",
+    "activities": ["earth-dragon", "meditation"]
+  },
+  {
+    "id": "daniel",
+    "name": "Daniel",
+    "region": "London",
+    "timezone": "Europe/London",
+    "activities": ["reading", "walking"]
+  },
+  {
+    "id": "anna",
+    "name": "Anna",
+    "region": "Berlin",
+    "timezone": "Europe/Berlin",
+    "activities": ["development", "reading"]
+  },
+  {
+    "id": "james",
+    "name": "James",
+    "region": "New York",
+    "timezone": "America/New_York",
+    "activities": ["walking", "mcgill-big-three"]
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia",
+    "region": "Lisbon",
+    "timezone": "Europe/Lisbon",
+    "activities": ["meditation", "earth-dragon"]
+  }
+]
