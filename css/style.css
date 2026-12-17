@@ -139,3 +139,72 @@ input {
   font-size: 14px;
   color: #64766b;
 }
+#lobby {
+  margin-bottom: 32px;
+}
+
+.simulation-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 16px 0;
+}
+
+.lobby-card {
+  background: white;
+  border: 1px solid #dce3dc;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lobby-card .participant {
+  font-size: 14px;
+  color: #68756d;
+}
+
+.lobby-card .remaining {
+  font-weight: 600;
+  color: #416b50;
+}
+
+.lobby-empty {
+  color: #68756d;
+  font-size: 14px;
+}
+
+.simulated-label {
+  font-size: 11px;
+  color: #68756d;
+}
+#waiting-session {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+#waiting-countdown {
+  font-size: 64px;
+  font-weight: 600;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.join-button {
+  background: #416b50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.join-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
