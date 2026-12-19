@@ -1,15 +1,29 @@
 [
-  {
-    "id": "earth-dragon",
-    "name": "Earth Dragon Qigong",
-    "icon": "🐉",
-    "default_minutes": 15
-  },
+{
+  "id": "earth-dragon",
+  "name": "Earth Dragon Qigong",
+  "icon": "🐉",
+  "default_minutes": 15,
+  "resources": [
+    {
+      "type": "link",
+      "title": "45-second interval timer",
+      "url": "https://wrldclock.com/tools/interval-timer?prepare=0s&work=45s&rest=0s&rounds=20&cooldown=0s"
+    }
+  ]
+},
   {
     "id": "mcgill-big-three",
     "name": "McGill Big Three",
     "icon": "💪",
-    "default_minutes": 8
+    "default_minutes": 8,
+      "resources": [
+    {
+      "type": "link",
+      "title": "45-second interval timer",
+      "url": "https://wrldclock.com/tools/interval-timer?prepare=0s&work=45s&rest=0s&rounds=6&cooldown=0s"
+    }
+  ]
   },
   {
     "id": "meditation",
@@ -34,5 +48,36 @@
     "name": "Development",
     "icon": "💻",
     "default_minutes": 30
-  }
+  },
+  {
+  "id": "eight-brocades",
+  "name": "Eight Brocades Qigong",
+  "icon": "☯️",
+  "default_minutes": 15,
+  "resources": [
+    {
+      "type": "image",
+      "title": "Eight Brocades movement reference",
+      "url": "./assets/resources/eight-brocades.png"
+    },
+    {
+      "type": "link",
+      "title": "45-second interval timer",
+      "url": "https://wrldclock.com/tools/interval-timer?prepare=0s&work=45s&rest=0s&rounds=20&cooldown=0s"
+    }
+  ]
+},
+{
+  "id": "ten-minute-mobility",
+  "name": "10-Minute Mobility",
+  "icon": "🤸",
+  "default_minutes": 10,
+  "resources": [
+    {
+      "type": "link",
+      "title": "Tom Morrison — 10-Minute Mobility",
+      "url": "https://youtu.be/oMR5UOikE3k"
+    }
+  ]
+}
 ]

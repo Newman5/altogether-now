@@ -33,6 +33,7 @@
       <h2 id="activity-name"></h2>
       <label for="duration">Duration (minutes)</label>
       <input id="duration" type="number" min="1" max="480">
+      <div id="selection-resources" class="activity-resources" hidden></div>
       <button id="start">Start activity</button>
     </section>
       <section id="waiting-session" hidden>
@@ -41,6 +42,7 @@
         <p id="waiting-companion"></p>
         <p>We begin in</p>
         <div id="waiting-countdown">00:00</div>
+        <div id="waiting-resources" class="activity-resources" hidden></div>
         <button id="leave-gathering">Leave gathering</button>
       </section>
     <section id="active-session" hidden>
@@ -48,6 +50,7 @@
         <h2 id="session-name"></h2>
         <p id="session-companion"></p>
         <div id="countdown">00:00</div>
+        <div id="active-resources" class="activity-resources" hidden></div>
         <button id="finish">Finish activity</button>
     </section>
     <section id="history">
