@@ -2,6 +2,7 @@ import { initLobby } from './lobby.js';
 import { startTimer, formatTime } from './timer.js';
 import { initializeAudio, playTone } from './audio.js';
 import { saveSession, getTodaySessions } from './storage.js';
+import { renderResources } from './resources.js';
 
 const container = document.querySelector('#activities');
 const selection = document.querySelector('#selection');
@@ -43,6 +44,10 @@ function renderActivity(activity) {
 
     card.classList.add('selected');
     selectedActivity = activity;
+    renderResources(
+  document.querySelector('#selection-resources'),
+  activity
+);
 
     document.querySelector('#activity-name').textContent =
       activity.name;
@@ -94,6 +99,11 @@ function beginActivity(activity, seconds, companion = null) {
   document.querySelector('#lobby').hidden = true;
   selection.hidden = true;
   activeSession.hidden = false;
+
+  renderResources(
+  document.querySelector('#active-resources'),
+  activity
+);
 
   document.querySelector('#session-name').textContent =
     activity.name;
@@ -214,6 +224,11 @@ function joinActivity(lobbySession) {
   container.hidden = true;
   selection.hidden = true;
   waitingSession.hidden = false;
+
+  renderResources(
+  document.querySelector('#waiting-resources'),
+  lobbySession.activity
+);
 
   document.querySelector('#waiting-name').textContent =
     lobbySession.activity.name;

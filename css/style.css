@@ -208,3 +208,31 @@ input {
   opacity: 0.5;
   cursor: default;
 }
+
+.activity-resources {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.activity-resources h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.resource-link {
+  display: block;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+  color: #416b50;
+  text-decoration: none;
+}
+
+.resource-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
